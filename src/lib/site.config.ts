@@ -191,35 +191,44 @@ export type SiteConfig = {
 }
 
 export const siteConfig: SiteConfig = {
-  // Derived from the domain (paaboosterclub.org): no public source gives the
-  // organization's name, and "PAA" could not be matched to an IRS record, so
-  // the acronym is kept exactly as the domain spells it until the charity
-  // confirms its full name.
-  name: 'PAA Booster Club',
-  tagline: 'Nonprofit Organization',
-  mission: 'PAA Booster Club is a nonprofit booster club.',
-  // Empty = the footer's Donate / Volunteer links email contactEmail instead
-  // (plain text while no email is configured). Both are listed in `pending`.
+  // Legal name on the IRS record for the EIN below.
+  name: 'Performing Arts Academy Booster Club',
+  tagline: 'Maple Park, Illinois',
+  mission: 'Performing Arts Academy Booster Club is a booster club in Maple Park, Illinois.',
+  // Empty = the footer's Donate / Volunteer links email contactEmail instead.
+  // Both are listed in `pending`.
   donationUrl: '',
   volunteerUrl: '',
   description:
-    'PAA Booster Club is a nonprofit booster club. Learn about PAA Booster Club and how to support its work.',
-  shortDescription: 'PAA Booster Club is a nonprofit booster club.',
+    'Performing Arts Academy Booster Club (PAA Booster Club) is a booster club in Maple Park, Illinois.',
+  shortDescription:
+    'Performing Arts Academy Booster Club is a booster club in Maple Park, Illinois.',
   // No custom domain yet (public/CNAME absent), so the site is served from
   // the GitHub Pages project URL.
   url: 'https://freeforcharity.github.io',
   twitterHandle: '',
-  // Listed in `pending`: the charity has not published a contact email.
-  contactEmail: '',
-  keywords: ['PAA Booster Club', 'booster club', 'nonprofit'],
+  contactEmail: 'paaboosterclub@gmail.com',
+  keywords: [
+    'Performing Arts Academy Booster Club',
+    'PAA Booster Club',
+    'booster club',
+    'Maple Park, Illinois',
+  ],
   themeColor: '#ffffff',
   vulnerabilityDisclosurePath: '/vulnerability-disclosure-policy',
   social: [],
-  // Listed in `pending`: no IRS record could be matched to this name.
-  ein: '',
+  ein: '82-2959754',
   phone: { display: '', tel: '' },
-  addresses: [],
-  // No tax-status claim: the organization's IRS status is unknown.
+  // Town only, by design: do not add a street address without the club's word.
+  addresses: [
+    {
+      label: 'Location',
+      lines: ['Maple Park, Illinois'],
+      mapUrl: 'https://www.google.com/maps/search/?api=1&query=Maple+Park%2C+Illinois',
+    },
+  ],
+  // Must stay '': the IRS lists this EIN's tax exemption as revoked on
+  // May 15, 2020, with no reinstatement date (checked December 25, 2026).
   taxStatusLabel: '',
   guidestar: {
     profileUrl: '',
@@ -232,17 +241,7 @@ export const siteConfig: SiteConfig = {
   },
   // Footer-standard fields still awaiting the charity; each renders a visible
   // 'awaiting information' placeholder until it is filled in.
-  pending: [
-    'email',
-    'donationUrl',
-    'volunteerUrl',
-    'ein',
-    'phone',
-    'address',
-    'guidestar',
-    'social',
-    'team',
-  ],
+  pending: ['donationUrl', 'volunteerUrl', 'phone', 'guidestar', 'social', 'team'],
   // parentOrg is intentionally unset: this template is for standalone
   // charities by default. Set it only for a genuine "a project of"
   // fiscal-sponsorship relationship.
