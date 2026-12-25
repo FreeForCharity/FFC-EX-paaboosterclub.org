@@ -195,8 +195,9 @@ export const siteConfig: SiteConfig = {
   name: 'Performing Arts Academy Booster Club',
   tagline: 'Maple Park, Illinois',
   mission: 'Performing Arts Academy Booster Club is a booster club in Maple Park, Illinois.',
-  // Empty = the footer's Donate / Volunteer links email contactEmail instead.
-  // Both are listed in `pending`.
+  // Empty donationUrl = no Donate link in the footer, on purpose: the IRS
+  // exemption is revoked (see taxStatusLabel). Empty volunteerUrl = the
+  // Volunteer link emails contactEmail; it is listed in `pending`.
   donationUrl: '',
   volunteerUrl: '',
   description:
@@ -239,7 +240,7 @@ export const siteConfig: SiteConfig = {
   },
   // Footer-standard fields still awaiting the charity; each renders a visible
   // 'awaiting information' placeholder until it is filled in.
-  pending: ['donationUrl', 'volunteerUrl', 'phone', 'guidestar', 'social', 'team'],
+  pending: ['volunteerUrl', 'phone', 'guidestar', 'social', 'team'],
   // parentOrg is intentionally unset: this template is for standalone
   // charities by default. Set it only for a genuine "a project of"
   // fiscal-sponsorship relationship.
