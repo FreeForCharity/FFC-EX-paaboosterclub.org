@@ -205,9 +205,7 @@ export const siteConfig: SiteConfig = {
   description:
     'PAA Booster Club is a nonprofit booster club. Learn about PAA Booster Club and how to support its work.',
   shortDescription: 'PAA Booster Club is a nonprofit booster club.',
-  // No custom domain yet (public/CNAME absent), so the site is served from
-  // the GitHub Pages project URL.
-  url: 'https://freeforcharity.github.io',
+  url: 'https://paaboosterclub.org',
   twitterHandle: '',
   // Listed in `pending`: the charity has not published a contact email.
   contactEmail: '',
