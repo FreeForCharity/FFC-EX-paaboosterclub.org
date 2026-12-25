@@ -204,9 +204,7 @@ export const siteConfig: SiteConfig = {
     'Performing Arts Academy Booster Club (PAA Booster Club) is a booster club in Maple Park, Illinois.',
   shortDescription:
     'Performing Arts Academy Booster Club is a booster club in Maple Park, Illinois.',
-  // No custom domain yet (public/CNAME absent), so the site is served from
-  // the GitHub Pages project URL.
-  url: 'https://freeforcharity.github.io',
+  url: 'https://paaboosterclub.org',
   twitterHandle: '',
   contactEmail: 'paaboosterclub@gmail.com',
   keywords: [
