@@ -136,7 +136,11 @@ const Footer: React.FC = () => {
               // Giving and volunteering pathways. Each is a single link, not a
               // page section: the configured URL, or an email to the charity
               // when none is set (see donateHref / volunteerHref).
-              { name: 'Donate', href: donateHref(), pending: isPending('donationUrl') },
+              // This site differs from the template: with no donation page
+              // there is no Donate entry at all, not even an email fallback.
+              ...(donateHref().startsWith('https://')
+                ? [{ name: 'Donate', href: donateHref() }]
+                : []),
               { name: 'Volunteer', href: volunteerHref(), pending: isPending('volunteerUrl') },
               // FFC footer standard: every supported charity site links back
               // to the supporting org's hub. Always rendered — keep this
