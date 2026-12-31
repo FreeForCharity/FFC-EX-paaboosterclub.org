@@ -1,6 +1,7 @@
 'use client'
 
 import React from 'react'
+import { MANAGE_THIS_SITE_TEXT, manageThisSiteHref } from '@/lib/manage-this-site'
 import Link from 'next/link'
 import { Mail, Phone, MapPin, ArrowRight, Link2 } from 'lucide-react'
 
@@ -40,6 +41,7 @@ const socialIconByLabel: Record<string, IconType | LucideIcon> = {
 
 const Footer: React.FC = () => {
   const currentYear = React.useMemo(() => new Date().getFullYear(), [])
+  const manageHref = manageThisSiteHref()
   const socialLinks = siteConfig.social.filter((social) => social.href)
   // A legal claim: rendered only when the organization actually holds it.
   const taxStatusLabel = siteConfig.taxStatusLabel.trim()
@@ -134,7 +136,11 @@ const Footer: React.FC = () => {
               // Giving and volunteering pathways. Each is a single link, not a
               // page section: the configured URL, or an email to the charity
               // when none is set (see donateHref / volunteerHref).
-              { name: 'Donate', href: donateHref(), pending: isPending('donationUrl') },
+              // This site differs from the template: with no donation page
+              // there is no Donate entry at all, not even an email fallback.
+              ...(donateHref().startsWith('https://')
+                ? [{ name: 'Donate', href: donateHref() }]
+                : []),
               { name: 'Volunteer', href: volunteerHref(), pending: isPending('volunteerUrl') },
               // FFC footer standard: every supported charity site links back
               // to the supporting org's hub. Always rendered — keep this
@@ -362,6 +368,21 @@ const Footer: React.FC = () => {
           >
             {siteConfig.supportedBy.name}
           </Link>
+          {manageHref && (
+            <>
+              {' | '}
+              {/* FFC footer standard: "Manage this site" goes to this site's own
+                  repository README, which explains how the charity's team edits
+                  the site. Keep it when customizing. */}
+              <a
+                href={manageHref}
+                rel="noopener"
+                className="underline text-[#2EA3F2] hover:text-[#2EA3F2] transition-colors"
+              >
+                {MANAGE_THIS_SITE_TEXT}
+              </a>
+            </>
+          )}
           {siteConfig.parentOrg && (
             <>
               {' | A project of '}

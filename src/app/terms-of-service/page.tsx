@@ -119,7 +119,7 @@ export default function TermsOfService() {
           <h1 className="text-[30px] text-[#333] pb-[10px] leading-[1em] font-[500]">Payments</h1>
           <p className="text-[14px] text-[#666] pb-[10px] leading-[24px] font-[500]">
             All payments made to {siteConfig.name} are voluntary and non-refundable. No refunds will
-            be given due to the nonprofit nature of {siteConfig.name}.
+            be given.
           </p>
 
           {/* Intellectual Property */}
@@ -220,8 +220,7 @@ export default function TermsOfService() {
           </h1>
           <p className="text-[14px] text-[#666] pb-[10px] leading-[24px] font-[500]">
             These Terms shall be governed by and construed in accordance with the laws of the United
-            States and the State of North Carolina, without regard to its conflict of law
-            principles.
+            States and the State of Illinois, without regard to its conflict of law principles.
           </p>
 
           {/* Changes to Terms */}

@@ -265,13 +265,46 @@ describe('Footer component', () => {
     expect(siteConfig.mission.trim().length).toBeGreaterThan(0)
   })
 
-  // Donate and Volunteer are always rendered: a configured https page when
-  // there is one, otherwise an email to the charity. Exercised by varying the
-  // config so both branches are tested whatever this fork ships.
-  describe.each([
-    ['Donate', 'donationUrl'],
-    ['Volunteer', 'volunteerUrl'],
-  ] as const)('the %s quick link', (label, key) => {
+  // Donate needs a real donation page on this site: no email fallback.
+  describe('the Donate quick link', () => {
+    const originalUrl = siteConfig.donationUrl
+    const originalEmail = siteConfig.contactEmail
+    const originalPending = siteConfig.pending
+    beforeEach(() => {
+      siteConfig.contactEmail = 'hello@example.org'
+    })
+    afterEach(() => {
+      siteConfig.donationUrl = originalUrl
+      siteConfig.contactEmail = originalEmail
+      siteConfig.pending = originalPending
+    })
+
+    it('points at the configured https page', () => {
+      siteConfig.donationUrl = 'https://example.org/give'
+      render(<Footer />)
+      expect(screen.getByRole('link', { name: 'Donate' })).toHaveAttribute(
+        'href',
+        'https://example.org/give'
+      )
+    })
+
+    it.each([
+      ['empty', ''],
+      ['not https', 'http://example.org/give'],
+      ['a script URL', 'javascript:alert(1)'],
+    ])('is absent when the URL is %s, even while it is pending', (_case, value) => {
+      siteConfig.donationUrl = value
+      siteConfig.pending = ['donationUrl']
+      render(<Footer />)
+      expect(screen.queryByText('Donate')).toBeNull()
+      expect(document.querySelector('a[href*="Donating"]')).toBeNull()
+    })
+  })
+
+  // Volunteer is always rendered: a configured https page when there is one,
+  // otherwise an email to the charity. Exercised by varying the config so both
+  // branches are tested whatever this fork ships.
+  describe.each([['Volunteer', 'volunteerUrl']] as const)('the %s quick link', (label, key) => {
     const original = siteConfig[key]
     const originalEmail = siteConfig.contactEmail
     // The fallback needs an address to email; this site may ship with its
@@ -328,19 +361,19 @@ describe('Footer component', () => {
   // a malformed contactEmail inject headers ahead of the subject.
   it('percent-encodes URI-reserved characters in the fallback address', () => {
     const originalEmail = siteConfig.contactEmail
-    const originalUrl = siteConfig.donationUrl
+    const originalUrl = siteConfig.volunteerUrl
     try {
       siteConfig.contactEmail = 'give?bcc=x@example.org#frag'
-      siteConfig.donationUrl = ''
+      siteConfig.volunteerUrl = ''
       render(<Footer />)
       const href = within(screen.getByText('Quick Links').parentElement!.querySelector('ul')!)
-        .getByRole('link', { name: 'Donate' })
+        .getByRole('link', { name: 'Volunteer' })
         .getAttribute('href')!
       expect(href.startsWith('mailto:give%3Fbcc=x@example.org%23frag?subject=')).toBe(true)
       expect(href.match(/\?/g)).toHaveLength(1)
     } finally {
       siteConfig.contactEmail = originalEmail
-      siteConfig.donationUrl = originalUrl
+      siteConfig.volunteerUrl = originalUrl
     }
   })
 
@@ -443,12 +476,12 @@ describe('pending footer fields', () => {
     Object.assign(siteConfig, original)
   })
 
-  // Every footer slot. 'team' is not a footer field: it belongs to the team
+  // Every footer slot. 'donationUrl' has none here (no page, no Donate entry);
+  // 'team' is not a footer field: it belongs to the team
   // section (see TheFreeForCharityTeam.test.tsx).
   const footerFields: readonly PendingField[] = [
     'guidestar',
     'ein',
-    'donationUrl',
     'volunteerUrl',
     'email',
     'phone',
@@ -504,18 +537,15 @@ describe('pending footer fields', () => {
     expect(document.querySelector('a[href="mailto:"]')).toBeNull()
   })
 
-  it('shows a Donate / Volunteer placeholder beside the link only while that URL is pending', () => {
-    siteConfig.donationUrl = ''
+  it.each([true, false])('shows the Volunteer placeholder only while pending (%s)', (pending) => {
     siteConfig.volunteerUrl = ''
     siteConfig.contactEmail = 'hello@example.org'
-    siteConfig.pending = ['donationUrl']
+    siteConfig.pending = pending ? ['volunteerUrl'] : []
     render(<Footer />)
 
     const quickLinks = screen.getByText('Quick Links').parentElement!.querySelector('ul')!
-    const donateItem = within(quickLinks).getByRole('link', { name: 'Donate' }).closest('li')!
     const volunteerItem = within(quickLinks).getByRole('link', { name: 'Volunteer' }).closest('li')!
-    expect(within(donateItem).getByText(PENDING_TEXT).closest('a')).toBeNull()
-    expect(within(volunteerItem).queryByText(PENDING_TEXT)).toBeNull()
+    expect(within(volunteerItem).queryAllByText(PENDING_TEXT)).toHaveLength(pending ? 1 : 0)
   })
 
   it('treats an empty field that is NOT pending as "the charity has none"', () => {
